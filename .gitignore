@@ -24,8 +24,8 @@ dist-ssr
 *.sw?
 
 .env
-.xlsx
-.pdf
-.local
-.sql
-.py
+*.xlsx
+*.pdf
+*.local
+*.sql
+*.py
