@@ -4,6 +4,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import { getClubInfo } from './models/services/api/poule_info';
 import './App.css'
+import { Club } from './models/classes/club';
 
 
 function App() {
@@ -11,8 +12,9 @@ function App() {
     useEffect(() => {
         async function fetchClub() {
             try{
-              const data = await getClubInfo("TRELAZE BASKET", "PDL0049130");
-              console.log(data);
+              const data = await getClubInfo("POITEVINIERE LE PIN", "PDL0049084");
+              var club = new Club(data.code,data.nom,data.cartographie.latitude,data.cartographie.longitude)
+              console.log(club);
             }catch(e){
               console.log(e)
             }
@@ -20,6 +22,8 @@ function App() {
 
         fetchClub();
     }, []);
+
+    
   return (
     <>
       
