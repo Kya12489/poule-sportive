@@ -46,6 +46,23 @@ export class Club {
         this.distances = await getAllDistancesOf(this.code);
     }
 
+    async setCoordinates(latitude: number, longitude: number): Promise<void> {
+        this.latitude = latitude;
+        this.longitude = longitude;
+
+        try {
+            await saveClub(this);
+            await this.loadDistances();
+        } catch (error) {
+            console.error(
+                "Erreur lors de la mise à jour des coordonnées du club ou du chargement des distances :",
+                error
+            );
+
+            throw error;
+        }
+    }
+
     static getClubFromCode(codeClub: string){
         return this.clubList.find(club => club.code === codeClub);
     }

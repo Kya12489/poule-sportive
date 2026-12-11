@@ -11,6 +11,14 @@ export async function saveClub(club) {
 
     if (existingClub) {
         console.log("Club déjà enregistré :", club.code);
+        if (existingClub.latitude !== club.latitude || existingClub.longitude !== club.longitude) {
+            console.log("Mise à jour des coordonnées du club :", club.code);
+            await db.clubs.update(club.code, {
+                latitude: club.latitude,
+                longitude: club.longitude
+            });
+            await updateAllDistancesOf(club);
+        }
         return existingClub;
     }
 

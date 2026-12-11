@@ -2,7 +2,6 @@
 import { useEffect } from 'react';
 import { getClubInfo } from './models/services/api/poule_info';
 import { Club } from './models/classes/club';
-import { db } from './models/services/database/database';
 import './App.css';
 
 function App() {
@@ -59,6 +58,7 @@ function App() {
         }
         
         console.log(Club.clubList);
+        
         initialize();
     }, []);
 
