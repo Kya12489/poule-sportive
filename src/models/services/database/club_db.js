@@ -1,21 +1,29 @@
 
 import { db } from './database';
+import { updateAllDistancesOf } from './distances_db';
 
 export async function saveClub(club) {
     if (!club || !club.code) {
         throw new Error("Le club est invalide ou n'a pas de code.");
     }
 
-    if(db.clubs.get(club.code) !== undefined){
-        throw new Error("Le club existe déjà dans la base de données.");
+    const existingClub = await db.clubs.get(club.code);
+
+    if (existingClub) {
+        console.log("Club déjà enregistré :", club.code);
+        return existingClub;
     }
-    
-    return await db.clubs.put({
-        code:club.code,
-        nom:club.nom,
+
+    const result = await db.clubs.put({
+        code: club.code,
+        nom: club.clubNom,
         latitude: club.latitude,
         longitude: club.longitude
     });
+
+    await updateAllDistancesOf(club);
+
+    return result;
 }
 
 export async function getClub(code) {
