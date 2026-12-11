@@ -29,6 +29,7 @@ export class Club {
             this.ready = saveClub(this)
                 .then(() => this.loadDistances())
                 .catch((error) => {
+                    Club.clubList = Club.clubList.filter(club => club.code !== this.code);
                     console.error(
                         "Erreur lors de l'enregistrement du club ou du chargement des distances :",
                         error

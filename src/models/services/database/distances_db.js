@@ -36,7 +36,6 @@ export async function getAllDistancesOf(codeClub) {
 }
 
 export async function updateAllDistancesOf(club) {
-    // Récupérer les clubs déjà enregistrés
     const clubs = await db.clubs.toArray();
 
 
@@ -55,6 +54,5 @@ export async function updateAllDistancesOf(club) {
                 );
                 existingClub.distances = await getAllDistancesOf(existingClub.code);  
             })
-        
     );
 }
