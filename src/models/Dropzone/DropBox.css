@@ -1,0 +1,14 @@
+.dropzone {
+  width: 500px;
+  height: 500px;
+  padding: 16px;
+  cursor: 'pointer';
+  place-content: center;
+  border: 2px dashed #888;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  box-sizing: border-box
+}
+.dropzone--active {
+  background: #34363a;
+}
