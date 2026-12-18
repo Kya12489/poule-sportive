@@ -59,8 +59,6 @@ function escapeCsvField(field) {
 
 function main() {
     const inputPath = path.resolve(FICHIER_CSV);
-    const { dir, name, ext } = path.parse(inputPath);
-    const outputPath = path.join(dir, `${name}_test${ext}`);
     const rows = parseCsv(fs.readFileSync(inputPath, "utf8"));
     const cleanHeader = (value) => value.replace(/^\uFEFF/, "").trim();
     const headerIndex = rows.findIndex((row) => {
@@ -93,8 +91,8 @@ function main() {
         .map((row) => row.map(escapeCsvField).join(","))
         .join("\r\n");
 
-    fs.writeFileSync(outputPath, output, "utf8");
-    console.log(`CSV de test créé : ${outputPath}`);
+    fs.writeFileSync(inputPath, output, "utf8");
+    console.log(`CSV modifié : ${inputPath}`);
 }
 
 main();
